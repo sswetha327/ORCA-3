@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profiles",
+      "description": "User profile with display info and default operational location preference",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "defaultLocation": { "type": "object" },
+        "preferredUnits": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "createdAt", "updatedAt"]
+    },
+    "vessels": {
+      "title": "Vessel Profiles",
+      "description": "User custom and configured vessel hydrodynamic limits and specifications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "vesselName": { "type": "string" },
+        "vesselType": { "type": "string" },
+        "cruiseSpeed": { "type": "number" },
+        "fuelBurnRate": { "type": "number" },
+        "waveLimit": { "type": "number" },
+        "windLimit": { "type": "number" },
+        "homePort": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "vesselName", "createdAt", "updatedAt"]
+    },
+    "voyages": {
+      "title": "Voyage Log History",
+      "description": "Completed and aborted mission mode voyage records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "location": { "type": "string" },
+        "departurePort": { "type": "string" },
+        "destinationPFZ": { "type": "string" },
+        "vessel": { "type": "object" },
+        "distance": { "type": "number" },
+        "travelTime": { "type": "number" },
+        "fuelUsed": { "type": "number" },
+        "safetyDecision": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "outcome": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "location", "outcome", "createdAt"]
+    },
+    "reports": {
+      "title": "Saved ORCA Reports",
+      "description": "Saved marine intelligence, PFZ, and voyage reports",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "reportTitle": { "type": "string" },
+        "reportType": { "type": "string" },
+        "location": { "type": "string" },
+        "marineConditions": { "type": "object" },
+        "PFZSummary": { "type": "string" },
+        "safetyDecision": { "type": "string" },
+        "recommendation": { "type": "string" },
+        "dataStatus": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "reportTitle", "createdAt"]
+    },
+    "savedLocations": {
+      "title": "Saved Locations",
+      "description": "User saved fishing waypoints and custom marine locations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "locationName": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "oceanRegion": { "type": "string" },
+        "nearestPort": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "locationName", "latitude", "longitude", "createdAt"]
+    },
+    "preferences": {
+      "title": "User Preferences",
+      "description": "App preferences and defaults for the authenticated user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "defaultLocationId": { "type": "string" },
+        "preferredUnits": { "type": "string" },
+        "mapLayerDefaults": { "type": "object" },
+        "audioAlerts": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "updatedAt"]
+    }
+  }
+}

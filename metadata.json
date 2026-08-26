@@ -1,0 +1,6 @@
+{
+  "name": "ORCA - Ocean Reasoning & Collaborative Analytics",
+  "description": "AI-powered marine intelligence and decision-support platform for SIH 2026 (ISRO SIH26176). Features 7-agent collaborative reasoning, interactive pan/zoom nationwide marine map, chlorophyll & SST layer analysis, and explainable safety guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
